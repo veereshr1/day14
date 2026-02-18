@@ -1,0 +1,29 @@
+Red = 1
+Blue = 2
+Green = 3  
+Color_Blue
+Color_Green
+import pandas as pd
+
+# Create sample dataset
+data = {
+    "Transmission": ["Automatic", "Manual", "Automatic", "Manual"],
+    "Color": ["Red", "Blue", "Green", "Red"]
+}
+
+df = pd.DataFrame(data)
+
+# -------------------------
+# 1. Label Encoding
+# -------------------------
+df["Transmission"] = df["Transmission"].map({
+    "Manual": 0,
+    "Automatic": 1
+})
+
+# -------------------------
+# 2. One-Hot Encoding
+# -------------------------
+df = pd.get_dummies(df, columns=["Color"], drop_first=True)
+
+print(df)
